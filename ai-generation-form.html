@@ -608,13 +608,71 @@
   *::-webkit-scrollbar-thumb:hover{background:#3a4054;border:2px solid transparent;background-clip:content-box}
   *::-webkit-scrollbar-track{background:transparent}
   *::-webkit-scrollbar-corner{background:transparent}
+  /* ===== v0.7.24 UI structure ===== */
+  .appCategoryNav{position:relative;justify-content:flex-start;gap:4px;padding:5px;margin:0 auto 4px;max-width:780px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:var(--shadow)}
+  .appCategoryNav button{position:relative;z-index:1;flex:1 1 0;min-width:110px;padding:10px 18px;background:transparent;background-image:none;border:0;border-radius:10px;color:var(--sub);font-size:14px;font-weight:650;box-shadow:none}
+  .appCategoryNav button.on{background:transparent;background-image:none;color:#fff;box-shadow:none}
+  .appCategoryNav #appTabPill{top:5px;bottom:5px;border-radius:10px;z-index:0}
+  .appModelNav{display:flex;align-items:center;justify-content:center;min-height:43px;margin:0 auto 14px;max-width:1200px;overflow-x:auto;scrollbar-width:thin}
+  .appModelGroup{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+  .appModelLabel{margin-right:5px;color:var(--sub);font-size:11px;font-weight:650;letter-spacing:.04em}
+  .appModelGroup button{padding:7px 13px;border:1px solid transparent;border-radius:9px;background:transparent;background-image:none;color:var(--sub);font-size:12.5px;box-shadow:none}
+  .appModelGroup button:hover{background:#202531;color:var(--text)}
+  .appModelGroup button.on{background:#252b39;border-color:#48415f;color:#f0edff;box-shadow:inset 0 0 0 1px rgba(143,123,255,.12)}
+  .h3SetupStrip{display:grid;grid-template-columns:1.08fr 1.25fr 1fr;gap:0;margin:0 0 14px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(120deg,rgba(143,123,255,.055),transparent 45%),var(--panel);box-shadow:var(--shadow)}
+  .h3SetupItem{position:relative;display:flex;align-items:center;gap:11px;min-width:0;padding:2px 16px}
+  .h3SetupItem:first-child{padding-left:2px}.h3SetupItem:last-child{padding-right:2px}
+  .h3SetupItem+.h3SetupItem{border-left:1px solid var(--line)}
+  .h3SetupIcon{display:grid;place-items:center;flex:none;width:28px;height:28px;border:1px solid #3a4151;border-radius:50%;background:#202631;color:#aeb8c7;font-size:12px;font-weight:700}
+  .h3SetupItem.ready .h3SetupIcon{border-color:rgba(63,185,111,.34);background:rgba(63,185,111,.12);color:#63d796}
+  .h3SetupItem.attention .h3SetupIcon{border-color:rgba(216,160,60,.34);background:rgba(216,160,60,.11);color:#e6b858}
+  .h3SetupText{min-width:0}.h3SetupTitle{display:block;overflow:hidden;color:var(--text);font-size:12px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+  .h3SetupDetail{display:block;overflow:hidden;margin-top:3px;color:var(--sub);font-size:10.5px;text-overflow:ellipsis;white-space:nowrap}
+  .h3ColRight{flex:0 0 240px}
+  .h3HistoryTools{display:flex;align-items:center;gap:7px;margin:0 0 9px}
+  #h3HistSearch{min-width:0;height:34px;padding:6px 10px;font-size:12px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px}
+  #h3StageSec:not(.busy){min-height:390px}
+  #h3StageEmpty{display:flex;min-height:300px;flex-direction:column;align-items:center;justify-content:center;gap:12px;margin:0;text-align:center}
+  #h3StageEmpty::before{content:"▷";display:grid;place-items:center;width:58px;height:58px;border:1px solid #424b60;border-radius:50%;background:#151a24;color:#b7aaff;font-size:25px}
+  #h3HistClear{flex:none;padding:6px 9px;font-size:11px}
+  .h3HistEmptyFiltered{margin:12px 4px;color:var(--sub);font-size:12px}
+  .h3Advanced{margin:14px 0 0;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.018)}
+  .h3Advanced summary{padding:11px 13px;color:#d5d0ee;font-size:12.5px;font-weight:650;list-style:none}
+  .h3Advanced summary::-webkit-details-marker{display:none}
+  .h3Advanced summary::before{content:"＋";display:inline-block;width:20px;color:#aaa0ff}
+  .h3Advanced[open] summary::before{content:"−"}
+  .h3AdvancedBody{padding:0 12px 12px;border-top:1px solid rgba(255,255,255,.045)}
+  #pageH3 .h3ColLeft section > h2{cursor:default}
+  #pageH3 .h3ColLeft section > h2::after{content:none}
+  #pageH3 .h3ColLeft section.closed > h2::after{content:none}
+  .h3SectionToggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:4px 5px;border:0;background:transparent;background-image:none;color:#ddd8ff;text-align:left;font:inherit;letter-spacing:inherit;box-shadow:none}
+  .h3SectionToggle::after{content:"⌄";color:#a6adc0;font-size:15px;transition:transform .16s ease}
+  .h3SectionToggle[aria-expanded="false"]::after{transform:rotate(-90deg)}
+  .h3SectionToggle:hover{background:transparent;background-image:none;filter:none;color:#fff}
+  .h3SectionToggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:5px}
+  .h3SectionBody{padding-top:2px}
+  #pageH3 .h3ColLeft section.closed > .h3SectionBody{display:none}
+  @media (max-width:1280px){.h3ColRight{flex-basis:215px}}
+  @media (max-width:1080px){
+    .h3SetupStrip{grid-template-columns:1fr;gap:8px;padding:10px 13px}
+    .h3SetupItem,.h3SetupItem:first-child,.h3SetupItem:last-child{padding:3px 2px}
+    .h3SetupItem+.h3SetupItem{border-left:0;border-top:1px solid var(--line);padding-top:9px}
+    .h3ColRight{flex-basis:auto}
+    #h3History{max-height:none;overflow:visible}
+  }
+  @media (max-width:650px){
+    .appCategoryNav{gap:2px}.appCategoryNav button{min-width:0;padding:9px 6px;font-size:12px}
+    .appModelNav{justify-content:flex-start;margin-bottom:10px}.appModelGroup{justify-content:flex-start;padding:0 2px}
+    .appModelLabel{display:none}.appModelGroup button{padding:7px 10px;font-size:11.5px}
+    .h3HistoryTools{align-items:stretch}.h3HistItem{width:148px}
+  }
 </style>
 </head>
 <body>
 <header>
   <h1>AI生成フォーム</h1>
   <span class="ver">生成AIツール集（MiniMax H3＝動画／NovelAI・Illustrious・Anima＝アニメ／Juggernaut＝実写）ローカル実行用</span>
-  <span id="formVer" class="formVer">v0.7.23</span>
+  <span id="formVer" class="formVer">v0.7.24</span>
   <button id="cfgOpenBtn" class="cfgOpenBtn" type="button">⚙ 設定・情報</button>
 
 </header>
@@ -702,6 +760,7 @@
         <div class="cfgRow">
           <label>更新履歴</label>
           <div class="cfgLog">
+            <div><b>v0.7.24</b><span>2026-12-25</span>動画・画像・音声・ツールのカテゴリナビに整理。MiniMax H3 の接続・ワークフロー準備状況、詳細設定の折りたたみ、履歴検索を追加し、セクション開閉をキーボードとスクリーンリーダーで操作できるよう改善</div>
             <div><b>v0.7.23</b><span>2026-12-25</span>フォーム全体の安定性と安全性を改善。通信タイムアウトと原因表示を追加し、保存・復元の保護、設定と履歴のバックアップ、翻訳時の外部送信先表示に対応。エラー文を安全なテキストとして表示</div>
             <div><b>v0.7.22</b><span>2026-12-14</span>Illustrious／Anima／実写タブで、強調をNovelAI式（1.5::タグ::・{タグ}・[タグ]）で書けるようにした。生成直前にSDXL式（(タグ:1.5) 等）へ自動変換する（{}は1重ごとに1.05倍、[]は1.05で割る、入れ子は倍率を掛け合わせる）。入力欄と履歴の表示はNovelAI式のまま</div>
             <div><b>v0.7.21</b><span>2026-12-14</span>複数人の人物分離と配置モードを追加。Illustriousタブ：人物分離（リージョナル）をオンにすると、人物ブロックごとに領域を分けて生成し、外見・衣装が混ざりにくくなる。Animaタブ：2人以上では「Left girl（名前）: …」形式へ自動で構造化する。両タブとも配置モードは「AIにおまかせ／手動（5×5グリッド）／ランダム（生成のたびに抽選、結果は履歴に保存）」から選べ、人物ブロックに名前欄を追加した</div>
@@ -779,19 +838,43 @@
 </div>
 <main>
 
-<nav class="apptabs">
-  <button id="appTabH3" class="on" type="button">🎬 MiniMax H3（動画）</button>
-  <button id="appTabNai" type="button">🎨 NovelAI（アニメ）</button>
-  <button id="appTabIl" type="button">✨ Illustrious（アニメ）</button>
-  <button id="appTabAn" type="button">🌠 Anima（アニメ）</button>
-  <button id="appTabPhoto" type="button">📷 Juggernaut（実写）</button>
-  <button id="appTabTts" type="button">🎙 Irodori-TTS（音声）</button>
-  <button id="appTabUp" type="button">⬆ アップスケール</button>
+<nav class="apptabs appCategoryNav" aria-label="生成カテゴリ">
+  <span id="appTabPill" aria-hidden="true"></span>
+  <button id="appCatVideo" class="on" type="button" aria-pressed="true">▣ 動画</button>
+  <button id="appCatImage" type="button" aria-pressed="false">▧ 画像</button>
+  <button id="appCatAudio" type="button" aria-pressed="false">♫ 音声</button>
+  <button id="appCatTools" type="button" aria-pressed="false">⌁ ツール</button>
+</nav>
+<nav class="appModelNav" aria-label="モデル・ツール">
+  <div class="appModelGroup" data-app-group="video">
+    <span class="appModelLabel">動画モデル</span>
+    <button id="appTabH3" class="on" type="button">MiniMax H3</button>
+  </div>
+  <div class="appModelGroup" data-app-group="image" style="display:none">
+    <span class="appModelLabel">画像モデル</span>
+    <button id="appTabNai" type="button">NovelAI</button>
+    <button id="appTabIl" type="button">Illustrious</button>
+    <button id="appTabAn" type="button">Anima</button>
+    <button id="appTabPhoto" type="button">Juggernaut</button>
+  </div>
+  <div class="appModelGroup" data-app-group="audio" style="display:none">
+    <span class="appModelLabel">音声</span>
+    <button id="appTabTts" type="button">Irodori-TTS</button>
+  </div>
+  <div class="appModelGroup" data-app-group="tools" style="display:none">
+    <span class="appModelLabel">ツール</span>
+    <button id="appTabUp" type="button">アップスケール</button>
+  </div>
 </nav>
 
 
 
 <div id="pageH3">
+<div class="h3SetupStrip" role="status" aria-live="polite" aria-label="生成の準備状況">
+  <div class="h3SetupItem" id="h3SetupConn"><span class="h3SetupIcon">1</span><span class="h3SetupText"><b class="h3SetupTitle">ComfyUI 接続</b><span class="h3SetupDetail" id="h3SetupConnDetail">接続状態を確認中…</span></span></div>
+  <div class="h3SetupItem" id="h3SetupWorkflow"><span class="h3SetupIcon">2</span><span class="h3SetupText"><b class="h3SetupTitle">ワークフロー</b><span class="h3SetupDetail" id="h3SetupWorkflowDetail">T2V 用を読み込んでください</span></span></div>
+  <div class="h3SetupItem" id="h3SetupReady"><span class="h3SetupIcon">3</span><span class="h3SetupText"><b class="h3SetupTitle">生成の準備</b><span class="h3SetupDetail" id="h3SetupReadyDetail">接続とワークフローを確認します</span></span></div>
+</div>
 <div class="h3Layout">
 <div class="h3ColLeft">
 <section id="h3SecConn">
@@ -870,6 +953,9 @@
     <div><label>幅（32の倍数）</label><input type="number" id="cw" value="1344" min="32" max="1344" step="32"></div>
     <div><label>高さ（32の倍数）</label><input type="number" id="ch" value="768" min="32" max="1344" step="32"></div>
   </div>
+  <details class="h3Advanced">
+  <summary>詳細設定　シード・LoRA・音声・生成方式</summary>
+  <div class="h3AdvancedBody">
   <div class="row">
     <div>
       <label>シード（空欄なら毎回ランダム）</label>
@@ -921,6 +1007,8 @@
     <p class="hint">このタブでは ComfyUI の <b>models\loras\h3</b> フォルダに入っている LoRA だけを表示します。</p>
     <p class="hint" id="loraMultiHint" style="display:none">「＋ LoRAを追加」でスロットを増やせます（最大4つまで）。ワークフロー内の LoraLoader の数を超えた分は、生成時にフォームがノードを自動で足して送信するので、ComfyUI 側でノードを増やす必要はありません。</p>
   </div>
+  </div>
+  </details>
 </section>
 <section id="h3SecQueue">
   <h2>4. 生成キュー</h2>
@@ -957,9 +1045,13 @@
 <div class="h3ColRight">
 <section>
   <h2>履歴</h2>
-  <button class="ghost" id="h3HistClear" type="button" style="display:none;margin:0 0 8px">履歴をクリア</button>
+  <div class="h3HistoryTools">
+    <input id="h3HistSearch" type="search" placeholder="履歴を検索" aria-label="履歴を検索">
+    <button class="ghost" id="h3HistClear" type="button" style="display:none">クリア</button>
+  </div>
   <div id="h3History"></div>
   <p class="hint" id="h3HistEmpty">生成した動画が新しい順に並びます。クリックで中央に表示、Ctrl+クリックでその時の設定を復元します。</p>
+  <p class="h3HistEmptyFiltered" id="h3HistNoMatch" style="display:none">一致する履歴がありません。</p>
   <p class="hint">履歴はこのブラウザに保存され、再読み込みしても残ります（最大50件）。動画の実体は ComfyUI の output フォルダにある間だけ表示できます。</p>
 </section>
 </div><!-- /h3ColRight -->
@@ -2331,8 +2423,21 @@ function h3InitSections(){
     if (h3ClosedSecs.includes(sec.id)) sec.classList.add("closed");
     const h2 = sec.querySelector(":scope > h2");
     if (!h2) return;
-    h2.addEventListener("click", () => {
+    const body = document.createElement("div");
+    body.className = "h3SectionBody";
+    body.id = sec.id + "Panel";
+    while (h2.nextSibling) body.appendChild(h2.nextSibling);
+    sec.appendChild(body);
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "h3SectionToggle";
+    trigger.textContent = h2.textContent;
+    trigger.setAttribute("aria-controls", body.id);
+    trigger.setAttribute("aria-expanded", String(!sec.classList.contains("closed")));
+    h2.replaceChildren(trigger);
+    trigger.addEventListener("click", () => {
       sec.classList.toggle("closed");
+      trigger.setAttribute("aria-expanded", String(!sec.classList.contains("closed")));
       h3ClosedSecs = [...document.querySelectorAll(".h3ColLeft > section.closed")].map(s => s.id);
       saveSettings();
     });
@@ -2340,10 +2445,28 @@ function h3InitSections(){
 }
 function activeWf(){ return workflows[mode] || null; }
 function modeLabel(){ return mode === "i2v" ? "I2V" : "T2V"; }
+function h3SetupSync(){
+  const connected = $("connDot").classList.contains("ok");
+  const wf = activeWf();
+  const conn = $("h3SetupConn");
+  const workflow = $("h3SetupWorkflow");
+  const ready = $("h3SetupReady");
+  conn.classList.toggle("ready", connected);
+  conn.classList.toggle("attention", !connected);
+  $("h3SetupConnDetail").textContent = connected ? "ComfyUI に接続済み" : "" + ($("connText").textContent || "未接続");
+  workflow.classList.toggle("ready", !!wf);
+  workflow.classList.toggle("attention", !wf);
+  $("h3SetupWorkflowDetail").textContent = wf ? modeLabel() + " 用を読み込み済み" : modeLabel() + " 用ワークフローを読み込んでください";
+  const canGenerate = connected && !!wf;
+  ready.classList.toggle("ready", canGenerate);
+  ready.classList.toggle("attention", !canGenerate);
+  $("h3SetupReadyDetail").textContent = canGenerate ? "接続とワークフローOK — プロンプト入力待ち" : (connected ? "ワークフローを読み込むと開始できます" : "接続とワークフローを確認してください");
+}
 
 /* ---------- 接続 ---------- */
 async function testConn(){
   $("connDot").className = "dot"; $("connText").textContent = "接続中…";
+  h3SetupSync();
   try{
     const r = await fetchWithTimeout(base() + "/system_stats", undefined, 10000);
     if(!r.ok) throw new Error("HTTP " + r.status);
@@ -2351,16 +2474,20 @@ async function testConn(){
     const dev = (s.devices && s.devices[0]) ? s.devices[0].name : "";
     $("connDot").className = "dot ok";
     $("connText").textContent = "接続OK" + (dev ? "（" + dev + "）" : "");
+    h3SetupSync();
     if(typeof loraRefreshList === "function") loraRefreshList(true);
     return true;
   }catch(e){
     $("connDot").className = "dot";
     $("connText").textContent = "接続できません（" + ((e && e.message) || "通信エラー") + "）。ComfyUI の起動状態、アドレス、CORS設定を確認してください。";
+    h3SetupSync();
     return false;
   }
 }
 $("testBtn").onclick = testConn;
-$("base").addEventListener("change", saveAll);
+$("base").addEventListener("change", () => {
+  saveAll(); $("connDot").className = "dot"; $("connText").textContent = "未接続"; h3SetupSync();
+});
 
 /* ---------- ワークフロー読み込み ---------- */
 const drop = $("drop"), wfFile = $("wfFile");
@@ -2574,6 +2701,7 @@ function renderMode(){
     + "　／　T2V用ワークフロー：" + st("t2v") + "　／　I2V用ワークフロー：" + st("i2v")
     + "（読み込みは選択中のモード用として保存されます）";
   $("drop").textContent = modeLabel() + " 用の API形式ワークフローJSON をドロップ、またはクリックして選択";
+  h3SetupSync();
 }
 function renderMapping(){
   const w = activeWf(); const panel = $("mapPanel"); panel.innerHTML = "";
@@ -3839,7 +3967,13 @@ function h3ShowStageEmpty(){
 }
 function h3RenderHistory(){
   const box = $("h3History"); const st = box.scrollTop; box.innerHTML = "";
+  const query = ($("h3HistSearch").value || "").trim().toLocaleLowerCase();
+  let visibleCount = 0;
   h3HistoryEntries.forEach((e, idx) => {
+    const savedPrompts = e.settings && e.settings.prompts ? Object.values(e.settings.prompts).join(" ") : "";
+    const haystack = [e.filename, e.seed, e.mode, savedPrompts].join(" ").toLocaleLowerCase();
+    if (query && !haystack.includes(query)) return;
+    visibleCount++;
     const b = document.createElement("button"); b.type = "button";
     b.className = "h3HistItem" + (idx === h3StageIdx ? " on" : "");
     b._histEntry = e;   /* 表示中の中身を覚えさせ、選択時の再描画判定に使う */
@@ -3864,6 +3998,7 @@ function h3RenderHistory(){
     box.appendChild(b);
   });
   $("h3HistEmpty").style.display = h3HistoryEntries.length ? "none" : "";
+  $("h3HistNoMatch").style.display = h3HistoryEntries.length && !visibleCount ? "" : "none";
   $("h3HistClear").style.display = h3HistoryEntries.length ? "" : "none";
   box.scrollTop = st; requestAnimationFrame(() => { box.scrollTop = st; });
 }
@@ -4091,6 +4226,7 @@ $("h3HistClear").onclick = async () => {
   h3HistoryEntries = []; h3StageIdx = -1;
   h3SaveHistory(); h3RenderHistory(); h3ShowStageEmpty();
 };
+$("h3HistSearch").addEventListener("input", h3RenderHistory);
 
 function showResults(entry, seedVal, genSnap, genMs){
   const items = [];
@@ -4138,6 +4274,7 @@ function showAppTab(tab) {
   const isPhoto = tab === "photo";
   const isIl = tab === "il";
   const isAn = tab === "anima";
+  const category = isTts ? "audio" : isUp ? "tools" : (isNai || isPhoto || isIl || isAn) ? "image" : "video";
   $("pageH3").style.display = (isNai || isTts || isUp || isPhoto || isIl || isAn) ? "none" : "";
   $("pageNai").style.display = isNai ? "" : "none";
   $("pageTts").style.display = isTts ? "" : "none";
@@ -4153,6 +4290,16 @@ function showAppTab(tab) {
   $("appTabPhoto").classList.toggle("on", isPhoto);
   $("appTabIl").classList.toggle("on", isIl);
   $("appTabAn").classList.toggle("on", isAn);
+  for (const [id, selected] of [["appTabH3", !isNai && !isTts && !isUp && !isPhoto && !isIl && !isAn], ["appTabNai", isNai], ["appTabTts", isTts], ["appTabUp", isUp], ["appTabPhoto", isPhoto], ["appTabIl", isIl], ["appTabAn", isAn]]) $(id).setAttribute("aria-pressed", String(selected));
+  for (const [name, id] of [["video", "appCatVideo"], ["image", "appCatImage"], ["audio", "appCatAudio"], ["tools", "appCatTools"]]) {
+    const btn = $(id); const selected = name === category;
+    btn.classList.toggle("on", selected); btn.setAttribute("aria-pressed", String(selected));
+  }
+  document.querySelectorAll(".appModelGroup").forEach((group) => { group.style.display = group.dataset.appGroup === category ? "" : "none"; });
+  requestAnimationFrame(() => {
+    const pill = $("appTabPill"); const active = document.querySelector(".appCategoryNav button.on");
+    if (pill && active) { pill.style.left = active.offsetLeft + "px"; pill.style.width = active.offsetWidth + "px"; }
+  });
   try { storageSet(H3_KEY, tab); } catch (e) { /* 保存できなくても動作は続行 */ }
   if (window.cfgHistApply) cfgHistApply();   /* 表示されたタブの履歴上限を実測し直す（設定・情報側の関数） */
   /* TTSタブを開いたら候補（モデル・参照音声）を最新化する */
@@ -4166,6 +4313,14 @@ function showAppTab(tab) {
   /* 表示されたタブ側のテキストエリアの高さを合わせ直す */
   requestAnimationFrame(() => { if (typeof refreshAutoGrowAll === "function") refreshAutoGrowAll(); });
 }
+function showAppCategory(category){
+  const defaults = { video: "h3", image: "nai", audio: "tts", tools: "up" };
+  if (defaults[category]) showAppTab(defaults[category]);
+}
+$("appCatVideo").addEventListener("click", () => showAppCategory("video"));
+$("appCatImage").addEventListener("click", () => showAppCategory("image"));
+$("appCatAudio").addEventListener("click", () => showAppCategory("audio"));
+$("appCatTools").addEventListener("click", () => showAppCategory("tools"));
 
 /* ================= NovelAI タブ ================= */
 const NAI_API = "https://image.novelai.net";
