@@ -1,0 +1,20 @@
+{
+    "version":  "0.7.23",
+    "files":  {
+                  "ai-generation-form.html":  {
+                                                  "sha256":  "134f210a08f79634b2dae7c6469134ae465c5a46be10f0a5c91f5c8000892887",
+                                                  "size":  605498
+                                              },
+                  "nai-tag-dict.js":  {
+                                          "sha256":  "52e420589e561213d88475a83ce61edc702e21086d029b32e46aca77269dcf30",
+                                          "size":  6265721
+                                      }
+              },
+    "app":  {
+                "version":  "1.1.3",
+                "file":  "AI-Form-App.exe",
+                "sha256":  "19516c757780d0da930bb69d8a11e96baa7c56c9d440ed47cacd79ad5140c995",
+                "size":  153600
+            },
+    "notes":  "フォーム全体の安定性と安全性を改善。通信タイムアウト、保存・復元保護、バックアップ、翻訳送信先表示を追加。アプリ版は変更なし（v1.1.3）"
+}
